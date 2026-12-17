@@ -1,0 +1,261 @@
+{
+  "repository": "https://github.com/ViktorOgnev/lovemodel-publication-assets",
+  "site_url": "https://viktorognev.github.io/lovemodel-publication-assets/",
+  "version": "v1",
+  "commit_sha": "ebacf3bcae97ddbc7d5173cb8fc2438012f662bd",
+  "created_at_utc": "2026-12-17T16:32:44.361109+00:00",
+  "image_count": 50,
+  "files": {
+    "equation_01.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_01.png",
+      "sha256": "95450c1a0b5d66d62508db1f1971c91534d81100a01b131372ef6b4b919557a5",
+      "bytes": 6351
+    },
+    "equation_02.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_02.png",
+      "sha256": "f97ee20034b5a49490c63fa50af85d6ff975fccb02346e7d5fcc95ee8aeff5e5",
+      "bytes": 3277
+    },
+    "equation_03.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_03.png",
+      "sha256": "2efda662fc4b43b05a2d9c6219476d9d72abeca356ceae92155855c237506a2e",
+      "bytes": 6315
+    },
+    "equation_04.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_04.png",
+      "sha256": "02e4a46450844da146c83829e6eb5789bfe14dc3d7ab811b2177ec401cf3983a",
+      "bytes": 4445
+    },
+    "equation_05.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_05.png",
+      "sha256": "e927692416c88b3807ff3bf037ca0aa47af9b5c2d7d6cf59abc31ddf88b5532b",
+      "bytes": 16708
+    },
+    "equation_06.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_06.png",
+      "sha256": "884a4202a7a56289888248394927aaf70389c4820413de661b575a39c7204742",
+      "bytes": 4981
+    },
+    "equation_07.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_07.png",
+      "sha256": "5e7b8c4c0042abb479b5467f633c74e240d0b8ff11ce2b6f83df840caed27b7e",
+      "bytes": 2197
+    },
+    "equation_08.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_08.png",
+      "sha256": "76f8f364048f8eed18dc02252f5b9c65247050057372fde70ac0ed3dcd221536",
+      "bytes": 6103
+    },
+    "equation_09.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_09.png",
+      "sha256": "021a4ba41fbf05fc7744da8abf5a6e8c984b0e30578a535159d8ec1de97bdb26",
+      "bytes": 5873
+    },
+    "equation_10.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_10.png",
+      "sha256": "9670069f9adf3e407f39f7a1fab9f03a71861beec6f09295fecd1438df018394",
+      "bytes": 2662
+    },
+    "equation_11.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_11.png",
+      "sha256": "acad793eca76db88cca37108a508a8017aa787d61f5a16af21ad2434dde5adf1",
+      "bytes": 4058
+    },
+    "equation_12.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_12.png",
+      "sha256": "f0eb20c74dd55e0d5bc8d5a31bd51d9907dc6b697d4f068e5b41f7e0752795fa",
+      "bytes": 3795
+    },
+    "equation_13.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_13.png",
+      "sha256": "8ed028d2a0ac446bcc0a328b2c839894f1b9b94b8c59664f5693b9cefd05f9d7",
+      "bytes": 9231
+    },
+    "equation_14.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_14.png",
+      "sha256": "092f39b93ec08c34a4f8e1dcd3a85058aad8a1097083757db7bf6fdc699aecb3",
+      "bytes": 7958
+    },
+    "equation_15.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_15.png",
+      "sha256": "fec6e7c1e23687ba3bf2442fbc8acf87884d2048f13bf2ca0c6bc4289f7ba629",
+      "bytes": 3991
+    },
+    "equation_16.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_16.png",
+      "sha256": "8a217f78827eb088e1d4db65e459a30cc299792a9dd5befab76513c9db10d441",
+      "bytes": 5236
+    },
+    "equation_17.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_17.png",
+      "sha256": "cd8e51751a0383e1313f946ef0e37522ee34329ac18ab5c71f210bf76c0448df",
+      "bytes": 3454
+    },
+    "equation_18.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_18.png",
+      "sha256": "dd910571283df84f375940f608f96829865f7a69f1eba6e4271bdf0d4d0be943",
+      "bytes": 4113
+    },
+    "equation_19.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_19.png",
+      "sha256": "8673a30b4c6cd5313cd1db173f3c52314b504bbd769f730785cce40600878268",
+      "bytes": 5025
+    },
+    "equation_20.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_20.png",
+      "sha256": "67fa2a1969bdc9b3fe0f9da775c5d1951f6fac2c158d07b2beb36212a0e7053a",
+      "bytes": 5359
+    },
+    "equation_21.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_21.png",
+      "sha256": "28150890fba5622ebdf47b8a3374e635516604332279714a51879bebb457667d",
+      "bytes": 5033
+    },
+    "equation_22.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_22.png",
+      "sha256": "7b6fa50808124fa80004b36aecd02baf64e8ce992297e946299e259b7c8b0759",
+      "bytes": 1492
+    },
+    "equation_23.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_23.png",
+      "sha256": "e6df6cb10c6cc80718f749792045aafd9547969e55998daa11bacf2d8d93309f",
+      "bytes": 4188
+    },
+    "equation_24.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_24.png",
+      "sha256": "e8a49ee4301a320ead18b2cc81953600bb8ce7e79b959ad4d4dab981f6433844",
+      "bytes": 12593
+    },
+    "equation_25.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_25.png",
+      "sha256": "93d157a0c9cec4296c9a4295e4f5b49d4acbeaa8e9c317c73b48a309ecd4ef4c",
+      "bytes": 3673
+    },
+    "equation_26.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_26.png",
+      "sha256": "76d91fd9623c43dc14162f4e07c01c98c3b6e9b718b3b413942a4ab61197571d",
+      "bytes": 5582
+    },
+    "equation_27.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_27.png",
+      "sha256": "2c9c8add299b543b00c713fb30a94ced7f580bcd3dbf0602d6907d31121b9132",
+      "bytes": 5367
+    },
+    "equation_28.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_28.png",
+      "sha256": "f05add3291827f7ae96ba6bdfca6015a51e9677667eaafed91156417d5e2484f",
+      "bytes": 3642
+    },
+    "equation_29.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_29.png",
+      "sha256": "6cc1f2cd77b2226191a83df22a8157199171631eaa8ed683079bc133f976f7c9",
+      "bytes": 3383
+    },
+    "equation_30.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_30.png",
+      "sha256": "21c7393702349d6f5437df30cd8035b503d17505de0e11317ee0bc5c8d35104e",
+      "bytes": 3974
+    },
+    "equation_31.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_31.png",
+      "sha256": "f97ee20034b5a49490c63fa50af85d6ff975fccb02346e7d5fcc95ee8aeff5e5",
+      "bytes": 3277
+    },
+    "equation_32.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_32.png",
+      "sha256": "f4f84e18718c466a817328e544ddaf213fdb64ec12ad3da8642094e1d1719253",
+      "bytes": 5446
+    },
+    "equation_33.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_33.png",
+      "sha256": "e14c69b4f7b3071d0b05dd441e4925c0cc4774ecfc1fd63ac18e54dcb7923cfe",
+      "bytes": 7226
+    },
+    "equation_34.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_34.png",
+      "sha256": "5e7b8c4c0042abb479b5467f633c74e240d0b8ff11ce2b6f83df840caed27b7e",
+      "bytes": 2197
+    },
+    "equation_35.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_35.png",
+      "sha256": "3e70e2d4e1e350947579fee4fa8d46a2c13cd5ec0d51caeeffa35079ed23640a",
+      "bytes": 7797
+    },
+    "equation_36.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_36.png",
+      "sha256": "72a6bff82d67f808a77abb51b458c4c0e66aaf047212cce33900563df173cda7",
+      "bytes": 4146
+    },
+    "equation_37.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_37.png",
+      "sha256": "cd8e51751a0383e1313f946ef0e37522ee34329ac18ab5c71f210bf76c0448df",
+      "bytes": 3454
+    },
+    "equation_38.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_38.png",
+      "sha256": "fec6e7c1e23687ba3bf2442fbc8acf87884d2048f13bf2ca0c6bc4289f7ba629",
+      "bytes": 3991
+    },
+    "equation_39.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_39.png",
+      "sha256": "cdf0845f15b1b8dc1ad60711ae95065c36e28a43203263682313037616b48e2b",
+      "bytes": 4941
+    },
+    "equation_40.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_40.png",
+      "sha256": "b18e9087c2a8182c8a6636e7d64f1c4e8bed22365e23269ca817f080f0c42dba",
+      "bytes": 4194
+    },
+    "equation_41.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_41.png",
+      "sha256": "8facc7afb4b837f51b13858c966e7c36c53b33e4f603695f49e6c864b416b30f",
+      "bytes": 3962
+    },
+    "equation_42.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_42.png",
+      "sha256": "e6df6cb10c6cc80718f749792045aafd9547969e55998daa11bacf2d8d93309f",
+      "bytes": 4188
+    },
+    "equation_43.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_43.png",
+      "sha256": "0e1cfa4939310a96d39b2447064bf4da1dca5c826904ba32258c70d2484873c3",
+      "bytes": 4223
+    },
+    "equation_44.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_44.png",
+      "sha256": "b17caa4e06f8e1e86d4e00677f63566c11a63df8f47964e2e09271dfd196c6d7",
+      "bytes": 4096
+    },
+    "equation_45.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_45.png",
+      "sha256": "5447d68f87be24b85874a6978971b7e4de9e9d82a8821581a3977937f0bd5b69",
+      "bytes": 3214
+    },
+    "equation_46.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_46.png",
+      "sha256": "9ebbac27ee588716398538a1c1a4173a21da2e802ac519d17a791d8dfdd71edb",
+      "bytes": 43408
+    },
+    "equation_47.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/equation_47.png",
+      "sha256": "5e65775c4c8a90248641434f0214ae6841c951e5a0039182aabf852c4d6893ea",
+      "bytes": 34403
+    },
+    "population_dynamics.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/population_dynamics.png",
+      "sha256": "9f1f9e3a8db48445634d35a1a6bbb6c23eba658df956d3b8c257e091933422a7",
+      "bytes": 375827
+    },
+    "generation20_scenarios.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/generation20_scenarios.png",
+      "sha256": "05812b042200e2280c71cc3bcb1652d69e8a188af1747673691390ebcd3ec5a4",
+      "bytes": 361146
+    },
+    "reference_dynamics.png": {
+      "url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/reference_dynamics.png",
+      "sha256": "3f34425bf612dca105f27e54219adb3c10c74f52cebb51d6e2b67dce81d36054",
+      "bytes": 220531
+    }
+  },
+  "asset_base_url": "https://viktorognev.github.io/lovemodel-publication-assets/v1/assets/"
+}

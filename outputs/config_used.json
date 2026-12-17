@@ -1,0 +1,107 @@
+{
+  "initial_males": 50000,
+  "initial_females": 50000,
+  "generations": 20,
+  "replicates_per_scenario": 10,
+  "scenario_count": 18,
+  "trajectory_count": 180,
+  "workers": 8,
+  "scenarios": [
+    {
+      "visibility": 0.0,
+      "target_share": 0.01,
+      "cutoff": -2.0
+    },
+    {
+      "visibility": 0.0,
+      "target_share": 0.01,
+      "cutoff": -3.0
+    },
+    {
+      "visibility": 0.0,
+      "target_share": 0.03,
+      "cutoff": -2.0
+    },
+    {
+      "visibility": 0.0,
+      "target_share": 0.03,
+      "cutoff": -3.0
+    },
+    {
+      "visibility": 0.0,
+      "target_share": 0.05,
+      "cutoff": -2.0
+    },
+    {
+      "visibility": 0.0,
+      "target_share": 0.05,
+      "cutoff": -3.0
+    },
+    {
+      "visibility": 0.5,
+      "target_share": 0.01,
+      "cutoff": -2.0
+    },
+    {
+      "visibility": 0.5,
+      "target_share": 0.01,
+      "cutoff": -3.0
+    },
+    {
+      "visibility": 0.5,
+      "target_share": 0.03,
+      "cutoff": -2.0
+    },
+    {
+      "visibility": 0.5,
+      "target_share": 0.03,
+      "cutoff": -3.0
+    },
+    {
+      "visibility": 0.5,
+      "target_share": 0.05,
+      "cutoff": -2.0
+    },
+    {
+      "visibility": 0.5,
+      "target_share": 0.05,
+      "cutoff": -3.0
+    },
+    {
+      "visibility": 1.0,
+      "target_share": 0.01,
+      "cutoff": -2.0
+    },
+    {
+      "visibility": 1.0,
+      "target_share": 0.01,
+      "cutoff": -3.0
+    },
+    {
+      "visibility": 1.0,
+      "target_share": 0.03,
+      "cutoff": -2.0
+    },
+    {
+      "visibility": 1.0,
+      "target_share": 0.03,
+      "cutoff": -3.0
+    },
+    {
+      "visibility": 1.0,
+      "target_share": 0.05,
+      "cutoff": -2.0
+    },
+    {
+      "visibility": 1.0,
+      "target_share": 0.05,
+      "cutoff": -3.0
+    }
+  ],
+  "base_seed": 20261217,
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "platform": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+  "numpy": "2.5.5",
+  "polars": "1.44.2",
+  "created_at_utc": "2026-12-17T12:34:53.166927+00:00"
+}
