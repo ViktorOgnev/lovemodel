@@ -1,11 +1,12 @@
 {
   "url": "https://telegra.ph/Asimmetriya-brachnogo-vybora-i-reproduktivnogo-uspeha-matematicheskaya-model-i-Monte-Karlo-12-17",
+  "mirror_url": "https://graph.org/Asimmetriya-brachnogo-vybora-i-reproduktivnogo-uspeha-matematicheskaya-model-i-Monte-Karlo-12-17",
   "title": "Асимметрия брачного выбора и репродуктивного успеха: математическая модель и Монте-Карло",
   "author_name": "Виктор Огнев",
   "author_url": null,
   "image_count": 50,
-  "content_bytes": 59324,
-  "content_nodes": 205,
+  "content_bytes": 60710,
+  "content_nodes": 212,
   "readback_checks": [
     "title",
     "author",
@@ -13,6 +14,5 @@
     "50 images",
     "theory before simulation",
     "sections 1–9"
-  ],
-  "mirror_url": "https://graph.org/Asimmetriya-brachnogo-vybora-i-reproduktivnogo-uspeha-matematicheskaya-model-i-Monte-Karlo-12-17"
+  ]
 }

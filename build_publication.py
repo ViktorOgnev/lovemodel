@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 import matplotlib
@@ -281,8 +281,11 @@ def render_equations(markdown: str) -> tuple[str, dict[int, tuple[Path, Path]]]:
                 svg_path, png_path,
             )
         else:
-            tex = match.group(1).strip()
+            # Matplotlib MathText rejects display-math source split across
+            # literal newlines; whitespace compaction preserves TeX row breaks.
+            tex = re.sub(r"\s+", " ", match.group(1)).strip()
             tex = tex.replace(r"\_", "_").replace(r"^\*", "^{*}")
+            tex = tex.replace("^*", "^{*}")
             tex = tex.replace(r"\mathcal N", r"\mathcal{N}")
             tex = re.sub(r"\\boxed\{([\s\S]*)\}", r"\1", tex)
             try:
@@ -813,15 +816,35 @@ def publish() -> None:
     else:
         api_call("editAccountInfo", {"access_token": token, "short_name": "Lovemodel", "author_name": AUTHOR})
 
-    result = api_call("createPage", {
+    saved_url_path = PUBLICATION / "telegraph_page_url.txt"
+    saved_url = saved_url_path.read_text(encoding="utf-8").strip() if saved_url_path.exists() else ""
+    existing_path = ""
+    if saved_url:
+        parsed_url = urlsplit(saved_url)
+        if parsed_url.scheme != "https" or parsed_url.netloc != "telegra.ph" or not parsed_url.path.strip("/"):
+            raise RuntimeError("Сохранённый адрес Telegraph не распознан; страница не изменена")
+        existing_path = parsed_url.path.strip("/")
+        existing_page = api_call("getPage", {"path": existing_path, "return_content": True})
+        if existing_page.get("title") != TITLE or existing_page.get("author_name") != AUTHOR:
+            raise RuntimeError("Сохранённая страница не совпала по заголовку или автору; страница не изменена")
+
+    page_parameters = {
         "access_token": token,
         "title": TITLE,
         "author_name": AUTHOR,
         "content": nodes,
         "return_content": True,
-    })
-    url = str(result["url"])
-    path = str(result["path"])
+    }
+    if existing_path:
+        result = api_call("editPage", {**page_parameters, "path": existing_path})
+        print(f"Обновлена существующая страница Telegraph: {saved_url}")
+    else:
+        result = api_call("createPage", page_parameters)
+        print("Создана новая страница Telegraph")
+    url = str(result.get("url") or saved_url)
+    path = str(result.get("path") or existing_path)
+    if existing_path and (path != existing_path or url != saved_url):
+        raise RuntimeError("Telegraph вернул неожиданный адрес при редактировании страницы")
     mirror_url = f"https://graph.org/{path}"
     (PUBLICATION / "telegraph_page_url.txt").write_text(url + "\n", encoding="utf-8")
     (PUBLICATION / "telegraph_page_mirror_url.txt").write_text(mirror_url + "\n", encoding="utf-8")
