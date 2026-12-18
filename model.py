@@ -502,12 +502,14 @@ def simulate_trajectory(
     scenario: Scenario,
     replicate: int,
     generations: int = GENERATIONS,
+    initial_males: int = INITIAL_MALES,
+    initial_females: int = INITIAL_FEMALES,
 ) -> list[dict[str, float | int | str]]:
     # Common initial conditions make scenario comparisons less noisy.
     seed = BASE_SEED + replicate * 1_000_003
     rng = np.random.default_rng(seed)
-    male_traits = rng.normal(0.0, 1.0, INITIAL_MALES)
-    female_traits = rng.normal(0.0, 1.0, INITIAL_FEMALES)
+    male_traits = rng.normal(0.0, 1.0, initial_males)
+    female_traits = rng.normal(0.0, 1.0, initial_females)
     male_groups, female_groups = _initial_groups(
         male_traits.size, female_traits.size, rng
     )

@@ -52,6 +52,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--replicates", type=int, default=REPLICATES)
     parser.add_argument("--generations", type=int, default=GENERATIONS)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--initial-males", type=int, default=INITIAL_MALES)
+    parser.add_argument("--initial-females", type=int, default=INITIAL_FEMALES)
+    parser.add_argument("--output-dir", default="outputs")
     return parser.parse_args()
 
 
@@ -60,12 +63,18 @@ def all_scenarios() -> list[Scenario]:
 
 
 def run_one(
-    scenario: Scenario, replicate: int, generations: int
+    scenario: Scenario,
+    replicate: int,
+    generations: int,
+    initial_males: int = INITIAL_MALES,
+    initial_females: int = INITIAL_FEMALES,
 ) -> tuple[str, int, list[dict[str, float | int | str]]]:
     return (
         scenario.scenario_id,
         replicate,
-        simulate_trajectory(scenario, replicate, generations),
+        simulate_trajectory(
+            scenario, replicate, generations, initial_males, initial_females
+        ),
     )
 
 
@@ -314,15 +323,17 @@ def write_publication(summary: pl.DataFrame, args: argparse.Namespace) -> None:
     top1_v1_p10 = metric_percentile(final, "male_top_1_share", reference, "p10")
     top1_v1_p90 = metric_percentile(final, "male_top_1_share", reference, "p90")
     generations_phrase = f"{args.generations} поколений"
+    initial_males_text = f"{args.initial_males:,}".replace(",", " ")
+    initial_females_text = f"{args.initial_females:,}".replace(",", " ")
     telegram = f"""*Что происходит с репродуктивным успехом в модели выбора партнёров?*
 
-Я запустил Монте-Карло: по 50 000 мужчин и женщин в начальной популяции, {generations_phrase}, 18 сочетаний параметров и {args.replicates} случайных прогонов на каждый сценарий — всего {18 * args.replicates} траекторий.
+Я запустил Монте-Карло: {initial_males_text} мужчин и {initial_females_text} женщин в начальной популяции, {generations_phrase}, 18 сочетаний параметров и {args.replicates} случайных прогонов на каждый сценарий — всего {18 * args.replicates} траекторий.
 
 В сценарии q=3%, c=−2 средняя численность поколения {args.generations} составила: V=0 — *{pop_v0:,}*, V=0,5 — *{pop_v05:,}*, V=1 — *{pop_v1:,}* человек. Связь с видимостью здесь немонотонная. Для V=1 разброс p10–p90 между прогонами — {pop_v1_p10:,}–{pop_v1_p90:,}.
 
 При V=1 доля женщин без детей — *{female_childless_v1:.1%}*, Джини числа детей у мужчин — *{gini_v1:.3f}*, доля потомства у верхнего 1% мужчин — *{top1_v1:.1%}* (p10–p90: {top1_v1_p10:.1%}–{top1_v1_p90:.1%}).
 
-Пик при V=0,5 частично задан выбранными правилами числа попыток и перехода к альтернативам. Это результат формализации, а не оценка эффекта видимости в реальном обществе. Женская фертильность взята из распределения CDC; каждый ребёнок получает одного отца и мать; характеристики наследуются с шумом.
+Пик при V=0,5 возникает из правил числа попыток и перехода к альтернативам. Результаты показывают работу выбранного механизма поиска; оценка эффекта видимости в реальном обществе потребует эмпирических данных. Женская фертильность взята из распределения CDC; каждый ребёнок получает одного отца и мать; характеристики наследуются с шумом.
 
 Полный разбор, уравнения, диаграммы и таблица сценариев: [ссылка на статью Telegraph после публикации]."""
     (PUBLICATION / "telegram_post.md").write_text(telegram, encoding="utf-8")
@@ -331,11 +342,11 @@ def write_publication(summary: pl.DataFrame, args: argparse.Namespace) -> None:
     )
     telegram_html = (
         f"<b>Что происходит с репродуктивным успехом в модели выбора партнёров?</b>\n\n"
-        f"Я запустил Монте-Карло: по 50 000 мужчин и женщин в начальной популяции, {generations_phrase}, 18 сочетаний параметров и {args.replicates} случайных прогонов на каждый сценарий — всего {18 * args.replicates} траекторий.\n\n"
+        f"Я запустил Монте-Карло: {initial_males_text} мужчин и {initial_females_text} женщин в начальной популяции, {generations_phrase}, 18 сочетаний параметров и {args.replicates} случайных прогонов на каждый сценарий — всего {18 * args.replicates} траекторий.\n\n"
         f"При q=3%, c=−2 средняя численность поколения {args.generations}: V=0 — <b>{pop_v0:,}</b>, V=0,5 — <b>{pop_v05:,}</b>, V=1 — <b>{pop_v1:,}</b> человек. Для V=1 разброс p10–p90 — {pop_v1_p10:,}–{pop_v1_p90:,}.\n"
-        "Пик при V=0,5 частично задан правилами числа попыток и перехода к альтернативам; это эффект формализации, не эмпирический вывод.\n\n"
+        "Пик при V=0,5 возникает из правил числа попыток и перехода к альтернативам. Цифры показывают динамику при выбранных правилах; оценка эффекта видимости потребует эмпирических данных.\n\n"
         f"В сценарии V=1: доля женщин без детей — <b>{female_childless_v1:.1%}</b>, Джини числа детей мужчин — <b>{gini_v1:.3f}</b>, доля потомства верхнего 1% мужчин — <b>{top1_v1:.1%}</b> (p10–p90: {top1_v1_p10:.1%}–{top1_v1_p90:.1%}).\n\n"
-        "Это результат заданной модели, а не оценка реального общества. Полный разбор, уравнения и диаграммы: [ссылка на статью Telegraph после публикации]."
+        "Показатели отражают выбранную формализацию. Для выводов о реальном обществе нужны эмпирические данные. Полный разбор, уравнения и диаграммы: [ссылка на статью Telegraph после публикации]."
     )
     (PUBLICATION / "telegram_post.html").write_text(
         telegram_html, encoding="utf-8"
@@ -364,11 +375,11 @@ def write_publication(summary: pl.DataFrame, args: argparse.Namespace) -> None:
 <style>body{{font:18px/1.6 Georgia,serif;max-width:820px;margin:40px auto;padding:0 20px;color:#172033}}h1,h2{{line-height:1.2}}figure{{margin:28px 0}}figure img{{max-width:100%;height:auto}}figcaption{{font:14px/1.4 Arial,sans-serif;color:#667085;margin-top:8px}}.formula{{display:block;max-width:100%;margin:24px auto}}.note{{background:#f2f5f9;padding:14px 18px;border-radius:8px}}</style></head>
 <body><article>
 <h1>Асимметрия брачного выбора и репродуктивный успех: Монте-Карло-модель</h1>
-<p>Симуляция исследует, как заданная концентрация выбора, информационная видимость и неодинаковый репродуктивный успех могут менять динамику популяции. Это вычислительный сценарий на основе исходных предпосылок, а не проверка того, верны ли они для реальных людей.</p>
-<p>Старт: 50&nbsp;000 мужчин и 50&nbsp;000 женщин. Рассчитано {args.generations} поколений, 18 конфигураций и {args.replicates} случайных прогонов на конфигурацию — {18 * args.replicates} траекторий.</p>
+<p>Симуляция показывает, как заданная концентрация выбора, информационная видимость и неодинаковый репродуктивный успех меняют динамику популяции при выбранных предпосылках. Для оценки реального поведения нужны эмпирические данные и отдельная калибровка.</p>
+<p>Старт: {initial_males_text} мужчин и {initial_females_text} женщин. Рассчитано {args.generations} поколений, 18 конфигураций и {args.replicates} случайных прогонов на конфигурацию — {18 * args.replicates} траекторий.</p>
 <h2>Как устроена симуляция</h2>
 <p>У мужчин и женщин есть отдельные латентные признаки привлекательности. Женская оценка мужчин имеет заданную массу у нуля и положительную часть с распределением Вейбулла; мужские оценки женщин сосредоточены вокруг 5/10. Сценарий V задаёт вероятность обращаться к глобальному пулу выбора вместо локального, q — размер целевого верхнего кластера, c — порог в функции репродуктивной доступности мужчины.</p>
-<ul><li>Стартовые признаки: стандартное нормальное распределение; группы локального знакомства — по 500 человек.</li><li>Женская оценка мужчин: 80% массы на нуле, верхние 20% рангов преобразованы квантилями Weibull(k=0,7; λ=2) и ограничены 10 баллами.</li><li>Мужская оценка женщин: нормальный шум с σ=0,78 вокруг 5/10, ограниченный шкалой 0–10; при каждом предложении мужчины с большей оценкой женщины имеют больший приоритет.</li><li>Женский выбор: β<sub>w</sub>=0,5; глобальное сравнение уменьшает оценку кандидатов ниже топ-кластера с коэффициентом γ=1.</li><li>Вероятность глобального поиска равна V; целевой кластер q составляет 1%, 3% или 5%. После первой неудачи вероятность перейти к альтернативе — exp(−0,2−0,8V); число попыток — 2, 4 или 5 для V=0, 0,5 и 1. Это дискретное приближение времени поиска и снижения готовности принять альтернативу, а не отдельная динамическая модель H<sub>j</sub> и D<sub>j</sub>.</li><li>Репродуктивная ёмкость: ρ=0,8, наклон логистического порога a=4, c=−2 или −3; число потенциальных детей мужчины генерируется распределением Пуассона.</li><li>Наследственный и средовой шум: σ<sub>e</sub>=0,25; каждый ребёнок случайно относится к одному из двух полов с вероятностью 1/2.</li></ul>
+<ul><li>Стартовые признаки: стандартное нормальное распределение; группы локального знакомства — по 500 человек.</li><li>Женская оценка мужчин: 80% массы на нуле, верхние 20% рангов преобразованы квантилями Weibull(k=0,7; λ=2) и ограничены 10 баллами.</li><li>Мужская оценка женщин: нормальный шум с σ=0,78 вокруг 5/10, ограниченный шкалой 0–10; при каждом предложении мужчины с большей оценкой женщины имеют больший приоритет.</li><li>Женский выбор: β<sub>w</sub>=0,5; глобальное сравнение уменьшает оценку кандидатов ниже топ-кластера с коэффициентом γ=1.</li><li>Вероятность глобального поиска равна V; целевой кластер q составляет 1%, 3% или 5%. После первой неудачи вероятность перейти к альтернативе — exp(−0,2−0,8V); число попыток — 2, 4 или 5 для V=0, 0,5 и 1. В этой версии время поиска и готовность принять альтернативу учитываются через число попыток и вероятность перехода между пулами.</li><li>Репродуктивная ёмкость: ρ=0,8, наклон логистического порога a=4, c=−2 или −3; число потенциальных детей мужчины генерируется распределением Пуассона.</li><li>Наследственный и средовой шум: σ<sub>e</sub>=0,25; каждый ребёнок случайно относится к одному из двух полов с вероятностью 1/2.</li></ul>
 <figure><img class="formula" src="assets/choice_weight.svg"><figcaption>Вес кандидата в выборе; оценка зависит от ранга и видимости верхнего кластера.</figcaption></figure>
 <figure><img class="formula" src="assets/reproductive_capacity.svg"><figcaption>Ожидаемая репродуктивная ёмкость мужчины: экспоненциальная часть и логистический порог.</figcaption></figure>
 <p>Параметр λ<sub>0</sub> калибруется отдельно для каждого c так, чтобы в начальной популяции сумма ожидаемых мужских ёмкостей совпадала со средним числом потенциальных детских мест у женщин (2,1 на женщину). Далее калибровка фиксируется; её нельзя трактовать как оценку реального числа детей мужчин.</p>
@@ -377,20 +388,20 @@ def write_publication(summary: pl.DataFrame, args: argparse.Namespace) -> None:
 <figure><img class="formula" src="assets/inheritance.svg"><figcaption>Наследование с отдельной случайной вариацией.</figcaption></figure>
 <figure><img class="formula" src="assets/population.svg"><figcaption>Общая численность поколения определяется числом сформированных родительских связей.</figcaption></figure>
 <h2>Что получилось</h2>
-<p>При q=3%, c=−2 средняя численность поколения {args.generations} составила: V=0 — <strong>{pop_v0:,}</strong>, V=0,5 — <strong>{pop_v05:,}</strong>, V=1 — <strong>{pop_v1:,}</strong>. Для V=1 диапазон p10–p90 по прогонам — <strong>{pop_v1_p10:,}–{pop_v1_p90:,}</strong>. Пик при V=0,5 частично задан дискретным правилом числа попыток и вероятности перехода к альтернативам; это не эмпирическое подтверждение такого эффекта.</p>
-<p>В этом же сценарии V=1 бездетными остались <strong>{female_childless_v1:.1%}</strong> женщин, Джини числа детей у мужчин составил <strong>{gini_v1:.3f}</strong>, а верхний 1% мужчин получил <strong>{top1_v1:.1%}</strong> потомства (p10–p90: {top1_v1_p10:.1%}–{top1_v1_p90:.1%}). Эти показатели описывают следствия заложенных правил; они не являются прогнозом для реальной популяции.</p>
+<p>При q=3%, c=−2 средняя численность поколения {args.generations} составила: V=0 — <strong>{pop_v0:,}</strong>, V=0,5 — <strong>{pop_v05:,}</strong>, V=1 — <strong>{pop_v1:,}</strong>. Для V=1 диапазон p10–p90 по прогонам — <strong>{pop_v1_p10:,}–{pop_v1_p90:,}</strong>. Пик при V=0,5 возникает из дискретных правил числа попыток и вероятности перехода к альтернативам; он показывает динамику этой формализации.</p>
+<p>В этом же сценарии V=1 бездетными остались <strong>{female_childless_v1:.1%}</strong> женщин, Джини числа детей у мужчин составил <strong>{gini_v1:.3f}</strong>, а верхний 1% мужчин получил <strong>{top1_v1:.1%}</strong> потомства (p10–p90: {top1_v1_p10:.1%}–{top1_v1_p90:.1%}). Для прогноза по реальной популяции потребуются эмпирические данные и калибровка параметров.</p>
 <p>В первом поколении фактических рождений меньше потенциальных детских мест: не все предложения находят мужчину с оставшейся ёмкостью. Численность в графике показывает фактическое число родившихся детей, затем распределённых между полами.</p>
-<p>Полосы на графиках показывают разброс p10–p90 между {args.replicates} случайными прогонами, а не доверительный интервал для реального населения.</p>
+<p>Полосы на графиках показывают разброс p10–p90 между {args.replicates} случайными прогонами и характеризуют вариативность повторов.</p>
 """
     for filename, caption in chart_assets:
         article += f'<figure><img src="assets/{filename}"><figcaption>{caption}</figcaption></figure>\n'
     article += f"""<h2>Ограничения интерпретации</h2>
-<p>Среднее число детей и распределение семейных размеров применены к каждой моделируемой когорте. Категория 4+ в исходной таблице CDC открытая; в расчёте её представили смесью 4 и 5 детей, подобранной к указанному CDC среднему 2,1. Это приближение, не микроданные. В показанном на исходном скриншоте значении 1,54 обнаружено расхождение с <a href="https://stacks.cdc.gov/view/cdc/264997/cdc_264997_DS1.pdf#page=10">таблицей CDC</a>: в статье используется значение и распределение из первичного источника.</p>
-<p>Параметры симуляции не оценивались по индивидуальным данным. Поведение меняется при изменении шкал выбора, наследственного шума, женской фертильности и механизма принятия предложений. Поэтому числа ниже отвечают на вопрос «что следует из этой конкретной формализации», а не «что происходит в действительности».</p>
+<p>Среднее число детей и распределение семейных размеров применены к каждой моделируемой когорте. Категория 4+ в исходной таблице CDC открытая; в расчёте её представили смесью 4 и 5 детей, подобранной к указанному CDC среднему 2,1. Использованы опубликованные доли и среднее; индивидуальные микроданные не применялись. В показанном на исходном скриншоте значении 1,54 обнаружено расхождение с <a href="https://stacks.cdc.gov/view/cdc/264997/cdc_264997_DS1.pdf#page=10">таблицей CDC</a>: в статье приведены значение и распределение из первичного источника.</p>
+<p>Параметры симуляции не оценивались по индивидуальным данным. Поведение меняется при изменении шкал выбора, наследственного шума, женской фертильности и механизма принятия предложений. Для выводов о реальном поведении необходимы наблюдаемые данные и эмпирическая калибровка модели.</p>
 <p>Для сопоставимости сценариев в каждом повторе использованы одинаковые начальные популяции. Результаты всех 18 конфигураций и {args.replicates} повторов приложены в таблицах CSV и Parquet.</p>
 <h2>Источники</h2>
 <ul><li><a href="https://stacks.cdc.gov/view/cdc/264997/cdc_264997_DS1.pdf#page=10">CDC, таблица 2</a>: женщины 40–44 лет по числу рождённых детей, США, 2011–2015. Среднее в первичном отчёте — 2,1; таблица использована для приближённого распределения фертильности.</li><li><a href="https://aa.unfpa.org/sites/default/files/pub-pdf/Policy_responses_low_fertility_UNFPA_WP_Final_corrections_7Feb2020_CLEAN.pdf#page=13">UNFPA, Figure 3</a>: распределение числа детей в когортах 1971–1975 годов по странам; источник из приложенного скриншота, в симуляцию не включён.</li></ul>
-<p class="note">Модель предназначена для исследования чувствительности результатов к предпосылкам. Она не устанавливает причинные эффекты и не является описательной статистикой населения.</p>
+<p class="note">Модель показывает чувствительность результатов к предпосылкам. Оценка причинных эффектов и статистическое описание населения требуют отдельного эмпирического исследования.</p>
 </article></body></html>"""
     (PUBLICATION / "telegraph_article.html").write_text(article, encoding="utf-8")
 
@@ -414,10 +425,10 @@ def write_publication(summary: pl.DataFrame, args: argparse.Namespace) -> None:
     telegraph_content: list[dict[str, object]] = [
         {"tag": "h3", "children": ["Асимметрия брачного выбора и репродуктивный успех"]},
         paragraph(
-            f"Монте-Карло-модель: старт 50 000 мужчин и 50 000 женщин, "
+            f"Монте-Карло-модель: старт {initial_males_text} мужчин и {initial_females_text} женщин, "
             f"{args.generations} поколений, 18 конфигураций, {args.replicates} "
             f"прогонов на конфигурацию — {18 * args.replicates} траекторий. "
-            "Это следствия заданных предпосылок, не описание реального населения."
+            "Результаты показывают сценарную динамику при выбранных предпосылках; выводы о реальном населении требуют эмпирических данных."
         ),
         {"tag": "h3", "children": ["Правила модели"]},
         {
@@ -443,8 +454,8 @@ def write_publication(summary: pl.DataFrame, args: argparse.Namespace) -> None:
         ),
         paragraph(
             "Промежуточный пик при V=0,5 частично задан самим правилом числа "
-            "попыток и перехода к альтернативам; это эффект формализации, а не "
-            "эмпирическое подтверждение влияния видимости."
+            "попыток и перехода к альтернативам. Этот пик показывает реакцию "
+            "механики поиска на заданную видимость в данной формализации."
         ),
         paragraph(
             f"При V=1 доля женщин без детей — {female_childless_v1:.1%}; "
@@ -500,10 +511,23 @@ def write_publication(summary: pl.DataFrame, args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    global OUTPUT, CHARTS, PUBLICATION
     args = parse_args()
-    if args.replicates < 2 or args.generations < 1 or args.workers < 1:
-        raise SystemExit("Нужно минимум 2 повтора, 1 поколение и 1 worker.")
-    OUTPUT.mkdir(exist_ok=True)
+    if (
+        args.replicates < 2
+        or args.generations < 1
+        or args.workers < 1
+        or args.initial_males < 1
+        or args.initial_females < 1
+    ):
+        raise SystemExit(
+            "Задайте минимум 2 повтора, 1 поколение, 1 worker и по одному человеку каждого пола."
+        )
+    output_dir = Path(args.output_dir).expanduser()
+    OUTPUT = output_dir if output_dir.is_absolute() else ROOT / output_dir
+    CHARTS = OUTPUT / "charts"
+    PUBLICATION = OUTPUT / "publication"
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     CHARTS.mkdir(parents=True, exist_ok=True)
     PUBLICATION.mkdir(parents=True, exist_ok=True)
 
@@ -516,6 +540,8 @@ def main() -> None:
     checkpoint_config = {
         "replicates": args.replicates,
         "generations": args.generations,
+        "initial_males": args.initial_males,
+        "initial_females": args.initial_females,
         "scenario_count": len(scenarios_list),
         "base_seed": BASE_SEED,
     }
@@ -528,7 +554,7 @@ def main() -> None:
         if saved_config != checkpoint_config:
             raise SystemExit(
                 "Параметры запуска отличаются от незавершённого checkpoint. "
-                "Сначала сохраните или удалите outputs/trajectory_checkpoint*."
+                f"Проверьте файлы checkpoint в {OUTPUT}."
             )
         with checkpoint_path.open(encoding="utf-8") as checkpoint:
             for line in checkpoint:
@@ -557,7 +583,14 @@ def main() -> None:
     with checkpoint_path.open("a", encoding="utf-8") as checkpoint:
         with ProcessPoolExecutor(max_workers=args.workers) as executor:
             futures = {
-                executor.submit(run_one, scenario, replicate, args.generations): (
+                executor.submit(
+                    run_one,
+                    scenario,
+                    replicate,
+                    args.generations,
+                    args.initial_males,
+                    args.initial_females,
+                ): (
                     scenario.scenario_id,
                     replicate,
                 )
@@ -609,13 +642,14 @@ def main() -> None:
     draw_reference_dynamics(summary)
     write_publication(summary, args)
     config = {
-        "initial_males": INITIAL_MALES,
-        "initial_females": INITIAL_FEMALES,
+        "initial_males": args.initial_males,
+        "initial_females": args.initial_females,
         "generations": args.generations,
         "replicates_per_scenario": args.replicates,
         "scenario_count": len(scenarios_list),
         "trajectory_count": total,
         "workers": args.workers,
+        "output_dir": args.output_dir,
         "scenarios": [scenario.__dict__ for scenario in scenarios_list],
         "base_seed": BASE_SEED,
         "python": sys.version,

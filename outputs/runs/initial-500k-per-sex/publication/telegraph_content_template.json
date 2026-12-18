@@ -1,0 +1,248 @@
+{
+  "title": "Асимметрия брачного выбора: результаты Монте-Карло",
+  "content": [
+    {
+      "tag": "h3",
+      "children": [
+        "Асимметрия брачного выбора и репродуктивный успех"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Монте-Карло-модель: старт 500 000 мужчин и 500 000 женщин, 20 поколений, 18 конфигураций, 10 прогонов на конфигурацию — 180 траекторий. Результаты показывают сценарную динамику при выбранных предпосылках; выводы о реальном населении требуют эмпирических данных."
+      ]
+    },
+    {
+      "tag": "h3",
+      "children": [
+        "Правила модели"
+      ]
+    },
+    {
+      "tag": "ul",
+      "children": [
+        {
+          "tag": "li",
+          "children": [
+            "V — вероятность поиска в глобальном пуле; q — целевая доля верхнего кластера (1%, 3%, 5%)."
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            "c = −2 или −3 задаёт логистический порог мужской репродуктивной ёмкости; её реализация — распределение Пуассона."
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            "Фертильность женщин основана на таблице CDC. Открытая категория 4+ приближена смесью 4 и 5 детей к среднему 2,1."
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            "Каждый ребёнок имеет одного отца и одну мать; число рождений ограничивают потенциальные детские места женщин и мужская ёмкость."
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            "Характеристики следующего поколения наследуют среднее родительских признаков плюс нормальный шум σₑ=0,25."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "figure",
+      "children": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "https://REPLACE_WITH_PUBLIC_IMAGE_URL/choice_weight.png"
+          }
+        },
+        {
+          "tag": "figcaption",
+          "children": [
+            "Вес кандидата в выборе."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "figure",
+      "children": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "https://REPLACE_WITH_PUBLIC_IMAGE_URL/reproductive_capacity.png"
+          }
+        },
+        {
+          "tag": "figcaption",
+          "children": [
+            "Репродуктивная ёмкость мужчины."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "figure",
+      "children": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "https://REPLACE_WITH_PUBLIC_IMAGE_URL/inheritance.png"
+          }
+        },
+        {
+          "tag": "figcaption",
+          "children": [
+            "Наследование признака с шумом."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "figure",
+      "children": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "https://REPLACE_WITH_PUBLIC_IMAGE_URL/population.png"
+          }
+        },
+        {
+          "tag": "figcaption",
+          "children": [
+            "Число рождений определяет следующее поколение."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "h3",
+      "children": [
+        "Результаты"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "При q=3%, c=−2 средняя численность поколения 20: V=0 — 98,246; V=0,5 — 319,421; V=1 — 159,501. В этом сценарии эффект видимости немонотонный. Для V=1 разброс p10–p90 среди прогонов — 156,083–162,134."
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Промежуточный пик при V=0,5 частично задан самим правилом числа попыток и перехода к альтернативам. Этот пик показывает реакцию механики поиска на заданную видимость в данной формализации."
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "При V=1 доля женщин без детей — 14.9%; Джини числа детей мужчин — 0.982; доля потомства верхнего 1% мужчин — 65.6% (p10–p90: 65.4%–65.8%)."
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Результаты чувствительны к вероятности перехода к альтернативам, числу попыток, фертильности, функции выбора и наследственному шуму. Параметры не оценивались по индивидуальным данным; модель не устанавливает причинность."
+      ]
+    },
+    {
+      "tag": "figure",
+      "children": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "https://REPLACE_WITH_PUBLIC_IMAGE_URL/population_dynamics.png"
+          }
+        },
+        {
+          "tag": "figcaption",
+          "children": [
+            "Рисунок 1. Численность поколения по сценариям; полоса показывает p10–p90 между прогонами."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "figure",
+      "children": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "https://REPLACE_WITH_PUBLIC_IMAGE_URL/generation20_scenarios.png"
+          }
+        },
+        {
+          "tag": "figcaption",
+          "children": [
+            "Рисунок 2. Итоговые показатели сценариев в последнем рассчитанном поколении."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "figure",
+      "children": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "https://REPLACE_WITH_PUBLIC_IMAGE_URL/reference_dynamics.png"
+          }
+        },
+        {
+          "tag": "figcaption",
+          "children": [
+            "Рисунок 3. Концентрация потомства и бездетность при q=3%, c=−2."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "h3",
+      "children": [
+        "Источники"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://stacks.cdc.gov/view/cdc/264997/cdc_264997_DS1.pdf#page=10"
+          },
+          "children": [
+            "CDC, таблица 2"
+          ]
+        },
+        ": распределение числа рождённых детей и опубликованное среднее 2,1. ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://aa.unfpa.org/sites/default/files/pub-pdf/Policy_responses_low_fertility_UNFPA_WP_Final_corrections_7Feb2020_CLEAN.pdf#page=13"
+          },
+          "children": [
+            "UNFPA, Figure 3"
+          ]
+        },
+        ": источник из приложенного скриншота, в симуляцию не включён."
+      ]
+    }
+  ],
+  "image_files_to_upload": [
+    "choice_weight.png",
+    "generation20_scenarios.png",
+    "inheritance.png",
+    "population.png",
+    "population_dynamics.png",
+    "reference_dynamics.png",
+    "reproductive_capacity.png"
+  ],
+  "note": "Replace image URL placeholders with public HTTPS image URLs before createPage. The official Telegraph API documents page creation and img src nodes, but no image-upload method."
+}
